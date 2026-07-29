@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Le billet de Sami pour Bangkok. Un défi Custodian à 282 euros."
+    />
+    <title>Le billet de Sami - Custodian</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --ink: #14213d;
+        --muted: #637083;
+        --paper: #f5f7fa;
+        --surface: rgba(255, 255, 255, 0.78);
+        --line: rgba(20, 33, 61, 0.13);
+        --accent: #ff6847;
+        --accent-deep: #d94c32;
+        --ocean: #5fc2d0;
+        --cloud: #dfe8f1;
+        --shadow: rgba(35, 54, 84, 0.16);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --ink: #edf3fb;
+          --muted: #b1bed0;
+          --paper: #101d33;
+          --surface: rgba(22, 37, 61, 0.85);
+          --line: rgba(237, 243, 251, 0.15);
+          --accent: #ff856a;
+          --accent-deep: #ff9f89;
+          --ocean: #65c9d8;
+          --cloud: #263956;
+          --shadow: rgba(0, 0, 0, 0.3);
+        }
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        min-height: 100dvh;
+        margin: 0;
+        overflow-x: hidden;
+        background:
+          radial-gradient(circle at 84% 12%, color-mix(in srgb, var(--ocean) 26%, transparent), transparent 24rem),
+          radial-gradient(circle at 12% 88%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 25rem),
+          var(--paper);
+        color: var(--ink);
+        font-family: ui-rounded, "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      }
+
+      .page {
+        width: min(1120px, calc(100% - 40px));
+        min-height: 100dvh;
+        margin: 0 auto;
+        padding: 26px 0 40px;
+        display: grid;
+        grid-template-rows: auto 1fr;
+        gap: 32px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        width: max-content;
+        text-decoration: none;
+      }
+
+      .brand img {
+        width: 48px;
+        height: 48px;
+        border-radius: 13px;
+        object-fit: cover;
+      }
+
+      main {
+        align-self: center;
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
+        align-items: center;
+        gap: clamp(32px, 8vw, 112px);
+      }
+
+      .copy { max-width: 460px; }
+
+      h1 {
+        max-width: 10ch;
+        margin: 0;
+        font-size: clamp(3.3rem, 8vw, 6.7rem);
+        line-height: 0.88;
+        letter-spacing: -0.075em;
+      }
+
+      h1 span { color: var(--accent); }
+
+      .intro {
+        max-width: 38ch;
+        margin: 26px 0 0;
+        color: var(--muted);
+        font-size: clamp(1rem, 1.35vw, 1.15rem);
+        font-weight: 600;
+        line-height: 1.55;
+      }
+
+      .counter {
+        margin-top: 28px;
+        width: min(100%, 390px);
+      }
+
+      .counter-number {
+        display: flex;
+        align-items: baseline;
+        gap: 9px;
+        color: var(--ink);
+      }
+
+      .counter-number strong {
+        font-size: clamp(3.5rem, 7vw, 5.7rem);
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.08em;
+        line-height: 0.9;
+      }
+
+      .counter-number span {
+        color: var(--muted);
+        font-size: 1rem;
+        font-weight: 800;
+      }
+
+      .counter-bar {
+        height: 10px;
+        margin-top: 16px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--ink) 12%, transparent);
+      }
+
+      .counter-bar-fill {
+        width: var(--flight-progress, 0%);
+        height: 100%;
+        border-radius: inherit;
+        background: var(--accent);
+        transition: width 650ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .small-print {
+        margin: 11px 0 0;
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+
+      .flight-card {
+        position: relative;
+        min-height: 480px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        background: var(--surface);
+        box-shadow: 0 22px 55px var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        isolation: isolate;
+      }
+
+      .flight-card::after {
+        content: "";
+        position: absolute;
+        inset: auto -12% -26% 23%;
+        z-index: -1;
+        height: 58%;
+        border-radius: 50%;
+        background: var(--cloud);
+        opacity: 0.7;
+        transform: rotate(-14deg);
+      }
+
+      .sky-label,
+      .stop {
+        position: absolute;
+        z-index: 2;
+        font-size: 0.72rem;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .sky-label {
+        top: 25px;
+        left: 28px;
+        color: var(--muted);
+      }
+
+      .stop { color: var(--ink); }
+      .stop.france { left: 9%; bottom: 14%; }
+      .stop.thailand { right: 9%; top: 18%; text-align: right; }
+
+      .pin {
+        display: inline-grid;
+        place-items: center;
+        width: 22px;
+        height: 22px;
+        margin-bottom: 6px;
+        border: 5px solid var(--surface);
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 0 2px var(--accent);
+      }
+
+      .thailand .pin { background: var(--ocean); box-shadow: 0 0 0 2px var(--ocean); }
+
+      .route {
+        position: absolute;
+        inset: 15% 13% 17% 10%;
+        width: 76%;
+        height: 69%;
+        overflow: visible;
+      }
+
+      .route path {
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-dasharray: 2 11;
+      }
+
+      .plane-wrap {
+        position: absolute;
+        top: 43%;
+        left: 49%;
+        z-index: 3;
+        transform: rotate(-25deg);
+      }
+
+      .plane {
+        display: block;
+        filter: drop-shadow(0 16px 7px color-mix(in srgb, var(--ink) 18%, transparent));
+        font-size: clamp(5.6rem, 12vw, 8.5rem);
+        line-height: 1;
+        transform: rotate(33deg);
+      }
+
+      .progress {
+        position: absolute;
+        right: 28px;
+        bottom: 24px;
+        left: 28px;
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        align-items: end;
+        color: var(--muted);
+        font-size: 0.75rem;
+        font-weight: 800;
+      }
+
+      .progress b { color: var(--accent-deep); font-size: 1.05rem; }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .plane-wrap { animation: float 2.8s ease-in-out infinite alternate; }
+        .route path { animation: route 2.4s linear infinite; }
+      }
+
+      @keyframes float {
+        from { translate: -5px 8px; }
+        to { translate: 7px -8px; }
+      }
+
+      @keyframes route { to { stroke-dashoffset: -52; } }
+
+      @media (max-width: 760px) {
+        .page { width: min(100% - 32px, 600px); padding-top: 20px; gap: 28px; }
+        main { grid-template-columns: 1fr; gap: 32px; }
+        h1 { max-width: 12ch; }
+        .flight-card { min-height: 400px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <a class="brand" href="/" aria-label="Custodian">
+          <img src="./custodian-logo-v5.jpg" alt="" />
+        </a>
+      </header>
+
+      <main>
+        <section class="copy" aria-labelledby="title">
+          <h1 id="title">On fait venir <span>Sami.</span></h1>
+          <p class="intro">Fini, Nîmes. Welcome, Bangkok.</p>
+          <div class="counter" aria-live="polite">
+            <div class="counter-number">
+              <strong id="revenue">0 €</strong>
+              <span>sur 282 €</span>
+            </div>
+            <div class="counter-bar" aria-label="Progression vers l'objectif de 282 euros">
+              <div class="counter-bar-fill" id="counter-bar-fill"></div>
+            </div>
+          </div>
+          <p class="small-print" id="status">Le compteur commence aujourd'hui.</p>
+        </section>
+
+        <section class="flight-card" aria-label="Trajet de Sami de la France vers Bangkok">
+          <span class="sky-label">Mission billet d'avion</span>
+          <div class="stop france"><i class="pin"></i>France</div>
+          <div class="stop thailand"><i class="pin"></i>Thaïlande</div>
+          <svg class="route" viewBox="0 0 500 360" aria-hidden="true">
+            <path d="M38 304 C151 292 160 128 280 174 C365 207 351 71 462 42" />
+          </svg>
+          <div class="plane-wrap" aria-hidden="true"><span class="plane">✈︎</span></div>
+          <div class="progress"><span>Objectif</span><b id="percentage">0%</b></div>
+        </section>
+      </main>
+
+    </div>
+
+    <script>
+      const TARGET_EUR = 282;
+      const formatter = new Intl.NumberFormat("fr-FR", {
+        style: "currency",
+        currency: "EUR",
+        maximumFractionDigits: 0,
+      });
+
+      function formatDate(value) {
+        const date = new Date(value);
+        return Number.isNaN(date.getTime())
+          ? null
+          : new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium" }).format(date);
+      }
+
+      function setRevenue(rawRevenue, updatedAt) {
+        const revenue = Math.max(0, Math.min(TARGET_EUR, Number(rawRevenue) || 0));
+        const percentage = Math.min(100, Math.round((revenue / TARGET_EUR) * 100));
+        document.querySelector("#revenue").textContent = formatter.format(revenue);
+        document.querySelector("#percentage").textContent = `${percentage}%`;
+        document.querySelector("#counter-bar-fill").style.width = `${percentage}%`;
+        document.querySelector("#status").textContent =
+          revenue >= TARGET_EUR
+            ? "Billet débloqué. Sami, prépare ton passeport."
+            : `${formatter.format(TARGET_EUR - revenue)} avant le décollage.`;
+      }
+
+      const queryRevenue = new URLSearchParams(window.location.search).get("revenue");
+      if (queryRevenue !== null) {
+        setRevenue(queryRevenue);
+      } else {
+        fetch("./samys-ticket-progress.json", { cache: "no-store" })
+          .then((response) => response.ok ? response.json() : Promise.reject())
+          .then(({ revenueEur, updatedAt }) => setRevenue(revenueEur, updatedAt))
+          .catch(() => setRevenue(0));
+      }
+    </script>
+  </body>
+</html>
